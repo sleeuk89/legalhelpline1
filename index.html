@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legal Helpline - Expert Legal Advice & Compensation Claims</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1a5fb4;
+            --secondary-color: #3584e4;
+            --accent-color: #f6d32d;
+            --text-dark: #1e1e1e;
+            --text-light: #ffffff;
+            --light-bg: #f8f9fa;
+            --border-color: #e1e5e9;
+            --card-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --hover-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--text-light);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-top {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 8px 0;
+            font-size: 14px;
+        }
+        
+        .header-top .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header-main {
+            padding: 15px 0;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 28px;
+        }
+        
+        /* Modern Card-Based Mega Menu */
+        .main-nav {
+            position: relative;
+        }
+        
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        .main-nav > ul > li {
+            position: relative;
+            margin-left: 25px;
+        }
+        
+        .main-nav > ul > li > a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .main-nav > ul > li > a:hover {
+            color: var(--primary-color);
+        }
+        
+        .main-nav > ul > li > a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+        
+        .main-nav > ul > li > a:hover::after {
+            width: 100%;
+        }
+        
+        .main-nav > ul > li > a i {
+            margin-left: 5px;
+            font-size: 12px;
+            transition: transform 0.3s ease;
+        }
+        
+        .main-nav > ul > li:hover > a i {
+            transform: rotate(180deg);
+        }
+        
+        /* Modern Card-Based Mega Menu */
+        .mega-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--text-light);
+            box-shadow: var(--card-shadow);
+            border-radius: 16px;
+            width: 90vw;
+            max-width: 1200px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(-50%) translateY(20px);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            padding: 0;
+            z-index: 1000;
+            overflow: hidden;
+        }
+        
+        .main-nav > ul > li:hover .mega-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+        
+        .mega-menu-container {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .mega-menu-left {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .mega-menu-right {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        /* Category Cards */
+        .category-card {
+            background: linear-gradient(135deg, #f8faff 0%, #f0f7ff 100%);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(26, 95, 180, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--hover-shadow);
+            background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+        }
+        
+        .category-card:hover::before {
+            opacity: 1;
+        }
+        
+        .category-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .category-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--text-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .category-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .category-items {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-left: 63px;
+        }
+        
+        .category-item {
+            display: flex;
+            align-items: center;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 14px;
+        }
+        
+        .category-item:hover {
+            background-color: rgba(26, 95, 180, 0.08);
+            color: var(--primary-color);
+            transform: translateX(5px);
+        }
+        
+        .category-item i {
+            margin-right: 8px;
+            font-size: 12px;
+            color: var(--secondary-color);
+        }
+        
+        /* Featured Card */
+        .featured-card {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--text-light);
+            border-radius: 12px;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .featured-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        
+        .featured-icon {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(255,255,255,0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+        
+        .featured-content h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+        
+        .featured-content p {
+            font-size: 14px;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+        
+        .featured-btn {
+            display: inline-flex;
+            align-items: center;
+            background-color: var(--accent-color);
+            color: var(--text-dark);
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .featured-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .featured-btn i {
+            margin-left: 8px;
+        }
+        
+        /* Quick Links */
+        .quick-links {
+            background-color: #f8faff;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid rgba(26, 95, 180, 0.1);
+        }
+        
+        .quick-links h4 {
+            font-size: 16px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .quick-links h4 i {
+            margin-right: 8px;
+        }
+        
+        .quick-links-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        
+        .quick-link {
+            display: flex;
+            align-items: center;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 14px;
+        }
+        
+        .quick-link:hover {
+            background-color: rgba(26, 95, 180, 0.08);
+            color: var(--primary-color);
+        }
+        
+        .quick-link i {
+            margin-right: 8px;
+            font-size: 14px;
+            color: var(--secondary-color);
+        }
+        
+        /* Stats Bar */
+        .stats-bar {
+            background: linear-gradient(135deg, #f0f7ff 0%, #e6f0ff 100%);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid rgba(26, 95, 180, 0.1);
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .header-cta {
+            background-color: var(--accent-color);
+            color: var(--text-dark);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .header-cta:hover {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* Mobile Menu Toggle */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--primary-color);
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--text-light);
+            padding: 60px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://picsum.photos/seed/legalhelpline/1920/600.jpg') center/cover;
+            opacity: 0.2;
+            z-index: 0;
+        }
+        
+        .hero-content {
+            display: flex;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-text {
+            flex: 1;
+            padding-right: 40px;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+        
+        .hero-cta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: var(--text-dark);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-light);
+            border: 2px solid var(--text-light);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--text-light);
+            color: var(--primary-color);
+        }
+        
+        .btn i {
+            margin-right: 8px;
+        }
+        
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        
+        /* Trust Indicators */
+        .trust-indicators {
+            background-color: var(--light-bg);
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .trust-content {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        
+        .trust-item {
+            text-align: center;
+            padding: 0 15px;
+            margin-bottom: 20px;
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .trust-item i {
+            font-size: 36px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .trust-item h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        
+        .trust-item p {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        /* Services Section */
+        .services {
+            padding: 80px 0;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-header h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        .section-header p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: var(--text-light);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .service-icon {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .service-icon i {
+            font-size: 36px;
+        }
+        
+        .service-content {
+            padding: 25px;
+        }
+        
+        .service-content h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        .service-content p {
+            margin-bottom: 20px;
+        }
+        
+        .service-link {
+            color: var(--primary-color);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            transition: color 0.3s ease;
+        }
+        
+        .service-link:hover {
+            color: var(--secondary-color);
+        }
+        
+        .service-link i {
+            margin-left: 5px;
+            transition: transform 0.3s ease;
+        }
+        
+        .service-link:hover i {
+            transform: translateX(5px);
+        }
+        
+        /* How It Works Section */
+        .how-it-works {
+            background-color: var(--light-bg);
+            padding: 80px 0;
+        }
+        
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: 50px;
+        }
+        
+        .step {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            padding: 0 15px;
+            position: relative;
+        }
+        
+        .step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 40px;
+            right: -15px;
+            width: 30px;
+            height: 2px;
+            background-color: var(--border-color);
+        }
+        
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+        
+        .step h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .step p {
+            font-size: 16px;
+        }
+        
+        /* Testimonials Section */
+        .testimonials {
+            padding: 80px 0;
+        }
+        
+        .testimonials-slider {
+            display: flex;
+            overflow-x: auto;
+            gap: 30px;
+            padding: 20px 0;
+            scroll-snap-type: x mandatory;
+        }
+        
+        .testimonial-card {
+            min-width: 350px;
+            background-color: var(--text-light);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            scroll-snap-align: start;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .testimonial-text::before {
+            content: '"';
+            font-size: 60px;
+            color: var(--primary-color);
+            opacity: 0.2;
+            position: absolute;
+            top: -20px;
+            left: -10px;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 15px;
+            object-fit: cover;
+        }
+        
+        .author-info h4 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        
+        .author-info p {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .rating {
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--text-light);
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .cta-section h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        
+        .cta-section p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .contact-options {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .contact-option {
+            display: flex;
+            align-items: center;
+            background-color: rgba(255,255,255,0.1);
+            padding: 15px 25px;
+            border-radius: 50px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .contact-option:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+        
+        .contact-option i {
+            font-size: 24px;
+            margin-right: 10px;
+        }
+        
+        .contact-option a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--text-light);
+            padding: 60px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent-color);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--accent-color);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            color: var(--text-light);
+            border-radius: 50%;
+            transition: background-color 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--accent-color);
+            color: var(--text-dark);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid #444;
+            padding-top: 20px;
+            text-align: center;
+            font-size: 14px;
+            color: #999;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero-content {
+                flex-direction: column;
+            }
+            
+            .hero-text {
+                padding-right: 0;
+                margin-bottom: 30px;
+                text-align: center;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero-cta {
+                justify-content: center;
+            }
+            
+            .steps {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .step:not(:last-child)::after {
+                display: none;
+            }
+            
+            .step {
+                margin-bottom: 40px;
+            }
+            
+            .mega-menu-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-toggle {
+                display: block;
+            }
+            
+            .header-content {
+                flex-direction: column;
+            }
+            
+            .main-nav {
+                width: 100%;
+                margin: 20px 0;
+                display: none;
+            }
+            
+            .main-nav.active {
+                display: block;
+            }
+            
+            .main-nav > ul {
+                flex-direction: column;
+            }
+            
+            .main-nav > ul > li {
+                margin: 10px 0;
+            }
+            
+            .mega-menu {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                box-shadow: none;
+                width: 100%;
+                padding: 0;
+                margin-top: 10px;
+                border-radius: 8px;
+                overflow: hidden;
+            }
+            
+            .mega-menu-container {
+                padding: 20px;
+            }
+            
+            .category-items {
+                grid-template-columns: 1fr;
+            }
+            
+            .quick-links-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-bar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .hero h1 {
+                font-size: 28px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+            
+            .section-header h2 {
+                font-size: 28px;
+            }
+            
+            .contact-options {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-top">
+            <div class="container">
+                <div class="contact-info">
+                    <i class="fas fa-phone"></i> 24/7 Helpline: 0333 000 0729
+                </div>
+                <div class="opening-hours">
+                    <i class="fas fa-clock"></i> Open 24 hours a day, 7 days a week
+                </div>
+            </div>
+        </div>
+        <div class="header-main">
+            <div class="container">
+                <div class="header-content">
+                    <a href="#" class="logo">
+                        <i class="fas fa-balance-scale"></i>
+                        Legal Helpline
+                    </a>
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <nav class="main-nav" id="mainNav">
+                        <ul>
+                            <li>
+                                <a href="#">Personal Injury <i class="fas fa-chevron-down"></i></a>
+                                <div class="mega-menu">
+                                    <div class="mega-menu-container">
+                                        <div class="mega-menu-left">
+                                            <div class="category-card">
+                                                <div class="category-header">
+                                                    <div class="category-icon">
+                                                        <i class="fas fa-exclamation-triangle"></i>
+                                                    </div>
+                                                    <div class="category-title">Accident Types</div>
+                                                </div>
+                                                <div class="category-items">
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Slips & Falls</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Sports Injuries</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Animal Attacks</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Product Liability</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Public Places</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Accidents at Home</a>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="category-card">
+                                                <div class="category-header">
+                                                    <div class="category-icon">
+                                                        <i class="fas fa-user-injured"></i>
+                                                    </div>
+                                                    <div class="category-title">Injury Categories</div>
+                                                </div>
+                                                <div class="category-items">
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Head & Brain</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Spinal Cord</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Broken Bones</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Soft Tissue</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Psychological</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Whiplash</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="mega-menu-right">
+                                            <div class="featured-card">
+                                                <div class="featured-icon">
+                                                    <i class="fas fa-star"></i>
+                                                </div>
+                                                <div class="featured-content">
+                                                    <h3>Personal Injury Claims</h3>
+                                                    <p>Get the compensation you deserve for injuries caused by someone else's negligence. Our expert team handles all types of personal injury claims.</p>
+                                                    <a href="#" class="featured-btn">Start Your Claim <i class="fas fa-arrow-right"></i></a>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="quick-links">
+                                                <h4><i class="fas fa-bolt"></i> Quick Links</h4>
+                                                <div class="quick-links-grid">
+                                                    <a href="#" class="quick-link"><i class="fas fa-calculator"></i>Compensation Calculator</a>
+                                                    <a href="#" class="quick-link"><i class="fas fa-clock"></i>Time Limits</a>
+                                                    <a href="#" class="quick-link"><i class="fas fa-file-alt"></i>Claim Process</a>
+                                                    <a href="#" class="quick-link"><i class="fas fa-question-circle"></i>FAQs</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="stats-bar">
+                                        <div class="stat-item">
+                                            <span class="stat-number">98%</span>
+                                            <span class="stat-label">Success Rate</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-number">£50K+</span>
+                                            <span class="stat-label">Average Payout</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-number">3 Years</span>
+                                            <span class="stat-label">Time Limit</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-number">No Win</span>
+                                            <span class="stat-label">No Fee</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li>
+                                <a href="#">Medical Negligence <i class="fas fa-chevron-down"></i></a>
+                                <div class="mega-menu">
+                                    <div class="mega-menu-container">
+                                        <div class="mega-menu-left">
+                                            <div class="category-card">
+                                                <div class="category-header">
+                                                    <div class="category-icon">
+                                                        <i class="fas fa-hospital"></i>
+                                                    </div>
+                                                    <div class="category-title">Clinical Negligence</div>
+                                                </div>
+                                                <div class="category-items">
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Misdiagnosis</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Surgical Errors</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Medication Mistakes</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Birth Injuries</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Anesthesia Errors</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Delayed Treatment</a>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="category-card">
+                                                <div class="category-header">
+                                                    <div class="category-icon">
+                                                        <i class="fas fa-home"></i>
+                                                    </div>
+                                                    <div class="category-title">Care Home Issues</div>
+                                                </div>
+                                                <div class="category-items">
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Bed Sores</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Malnutrition</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Falls & Fractures</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Medication Errors</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Emotional Abuse</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Neglect</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="mega-menu-right">
+                                            <div class="featured-card">
+                                                <div class="featured-icon">
+                                                    <i class="fas fa-stethoscope"></i>
+                                                </div>
+                                                <div class="featured-content">
+                                                    <h3>Medical Negligence Claims</h3>
+                                                    <p>When medical professionals fail to provide proper care, we're here to help you claim compensation for the harm caused.</p>
+                                                    <a href="#" class="featured-btn">Learn More <i class="fas fa-arrow-right"></i></a>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="quick-links">
+                                                <h4><i class="fas fa-bolt"></i> Quick Links</h4>
+                                                <div class="quick-links-grid">
+                                                    <a href="#" class="quick-link"><i class="fas fa-book"></i>Medical Records</a>
+                                                    <a href="#" class="quick-link"><i class="fas fa-user-md"></i>Expert Witnesses</a>
+                                                    <a href="#" class="quick-link"><i class="fas fa-gavel"></i>Legal Process</a>
+                                                    <a href="#" class="quick-link"><i class="fas fa-chart-line"></i>Compensation</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="stats-bar">
+                                        <div class="stat-item">
+                                            <span class="stat-number">20+ Years</span>
+                                            <span class="stat-label">Experience</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-number">Specialist</span>
+                                            <span class="stat-label">Solicitors</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-number">Free</span>
+                                            <span class="stat-label">Consultation</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-number">100%</span>
+                                            <span class="stat-label">Confidential</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li>
+                                <a href="#">Workplace Accidents <i class="fas fa-chevron-down"></i></a>
+                                <div class="mega-menu">
+                                    <div class="mega-menu-container">
+                                        <div class="mega-menu-left">
+                                            <div class="category-card">
+                                                <div class="category-header">
+                                                    <div class="category-icon">
+                                                        <i class="fas fa-hard-hat"></i>
+                                                    </div>
+                                                    <div class="category-title">Industry Types</div>
+                                                </div>
+                                                <div class="category-items">
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Construction</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Manufacturing</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Warehousing</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Transportation</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Agriculture</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Retail</a>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="category-card">
+                                                <div class="category-header">
+                                                    <div class="category-icon">
+                                                        <i class="fas fa-exclamation-circle"></i>
+                                                    </div>
+                                                    <div class="category-title">Accident Types</div>
+                                                </div>
+                                                <div class="category-items">
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Falls from Height</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Machinery Accidents</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Chemical Exposure</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Repetitive Strain</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Vehicle Accidents</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Electric Shock</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="mega-menu-right">
+                                            <div class="featured-card">
+                                                <div class="featured-icon">
+                                                    <i class="fas fa-shield-alt"></i>
+                                                </div>
+                                                <div class="featured-content">
+                                                    <h3>Workplace Accident Claims</h3>
+                                                    <p>Your employer has a duty to keep you safe at work. If they've failed and you've been injured, we can help you claim compensation.</p>
+                                                    <a href="#" class="featured-btn">Start Claim <i class="fas fa-arrow-right"></i></a>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="quick-links">
+                                                <h4><i class="fas fa-bolt"></i> Quick Links</h4>
+                                                <div class="quick-links-grid">
+                                                    <a href="#" class="quick-link"><i class="fas fa-clipboard-check"></i>RIDDOR Reporting</a>
+                                                    <a href="#" class="quick-link"><i class="fas fa-first-aid"></i>First Aid</a>
+                                                    <a href="#" class="quick-link"><i class="fas fa-file-contract"></i>Employer Liability</a>
+                                                    <a href="#" class="quick-link"><i class="fas fa-users"></i>Witness Statements</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="stats-bar">
+                                        <div class="stat-item">
+                                            <span class="stat-number">3 Years</span>
+                                            <span class="stat-label">Claim Limit</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-number">Employer</span>
+                                            <span class="stat-label">Insurance</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-number">No Risk</span>
+                                            <span class="stat-label">To Job</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-number">Full</span>
+                                            <span class="stat-label">Support</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li>
+                                <a href="#">Road Traffic <i class="fas fa-chevron-down"></i></a>
+                                <div class="mega-menu">
+                                    <div class="mega-menu-container">
+                                        <div class="mega-menu-left">
+                                            <div class="category-card">
+                                                <div class="category-header">
+                                                    <div class="category-icon">
+                                                        <i class="fas fa-car"></i>
+                                                    </div>
+                                                    <div class="category-title">Vehicle Types</div>
+                                                </div>
+                                                <div class="category-items">
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Car Accidents</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Motorcycle</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Van & HGV</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Bus & Coach</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Taxi</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>E-scooter</a>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="category-card">
+                                                <div class="category-header">
+                                                    <div class="category-icon">
+                                                        <i class="fas fa-walking"></i>
+                                                    </div>
+                                                    <div class="category-title">Vulnerable Users</div>
+                                                </div>
+                                                <div class="category-items">
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Pedestrians</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Cyclists</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Children</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Elderly</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Horse Riders</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Disabled</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="mega-menu-right">
+                                            <div class="featured-card">
+                                                <div class="featured-icon">
+                                                    <i class="fas fa-car-crash"></i>
+                                                </div>
+                                                <div class="featured-content">
+                                                    <h3>Road Traffic Accident Claims</h3>
+                                                    <p>Whether you're a driver, passenger, pedestrian, or cyclist, if you've been injured in a road traffic accident, we can help you claim compensation.</p>
+                                                    <a href="#" class="featured-btn">Make a Claim <i class="fas fa-arrow-right"></i></a>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="quick-links">
+                                                <h4><i class="fas fa-bolt"></i> Quick Links</h4>
+                                                <div class="quick-links-grid">
+                                                    <a href="#" class="quick-link"><i class="fas fa-camera"></i>Accident Photos</a>
+                                                    <a href="#" class="quick-link"><i class="fas fa-phone-alt"></i>Emergency Services</a>
+                                                    <a href="#" class="quick-link"><i class="fas fa-id-card"></i>Insurance Details</a>
+                                                    <a href="#" class="quick-link"><i class="fas fa-file-medical"></i>Medical Report</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="stats-bar">
+                                        <div class="stat-item">
+                                            <span class="stat-number">3 Years</span>
+                                            <span class="stat-label">Time Limit</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-number">Uninsured</span>
+                                            <span class="stat-label">Driver Claims</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-number">Hit & Run</span>
+                                            <span class="stat-label">Claims</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-number">24/7</span>
+                                            <span class="stat-label">Support</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li>
+                                <a href="#">About Us <i class="fas fa-chevron-down"></i></a>
+                                <div class="mega-menu">
+                                    <div class="mega-menu-container">
+                                        <div class="mega-menu-left">
+                                            <div class="category-card">
+                                                <div class="category-header">
+                                                    <div class="category-icon">
+                                                        <i class="fas fa-building"></i>
+                                                    </div>
+                                                    <div class="category-title">Our Company</div>
+                                                </div>
+                                                <div class="category-items">
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Who We Are</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Our Team</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Our Values</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Awards</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Careers</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Press</a>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="category-card">
+                                                <div class="category-header">
+                                                    <div class="category-icon">
+                                                        <i class="fas fa-book"></i>
+                                                    </div>
+                                                    <div class="category-title">Resources</div>
+                                                </div>
+                                                <div class="category-items">
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Blog</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Case Studies</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Legal Guides</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>FAQs</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>News</a>
+                                                    <a href="#" class="category-item"><i class="fas fa-angle-right"></i>Glossary</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="mega-menu-right">
+                                            <div class="featured-card">
+                                                <div class="featured-icon">
+                                                    <i class="fas fa-trophy"></i>
+                                                </div>
+                                                <div class="featured-content">
+                                                    <h3>Why Choose Legal Helpline?</h3>
+                                                    <p>With over 20 years of experience and a 98% success rate, we're the trusted choice for compensation claims across the UK.</p>
+                                                    <a href="#" class="featured-btn">Contact Us <i class="fas fa-arrow-right"></i></a>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="quick-links">
+                                                <h4><i class="fas fa-bolt"></i> Quick Links</h4>
+                                                <div class="quick-links-grid">
+                                                    <a href="#" class="quick-link"><i class="fas fa-map-marker-alt"></i>Our Offices</a>
+                                                    <a href="#" class="quick-link"><i class="fas fa-comments"></i>Live Chat</a>
+                                                    <a href="#" class="quick-link"><i class="fas fa-phone-alt"></i>Call Back</a>
+                                                    <a href="#" class="quick-link"><i class="fas fa-envelope"></i>Email Us</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="stats-bar">
+                                        <div class="stat-item">
+                                            <span class="stat-number">20+</span>
+                                            <span class="stat-label">Years Experience</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-number">50K+</span>
+                                            <span class="stat-label">Happy Clients</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-number">98%</span>
+                                            <span class="stat-label">Success Rate</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span class="stat-number">5★</span>
+                                            <span class="stat-label">Rating</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </nav>
+                    <a href="#" class="header-cta">Start A Claim</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Legal Helpline - Helping You Claim Compensation</h1>
+                    <p>Expert legal advice and support for your compensation claim. No win, no fee guarantee.</p>
+                    <div class="hero-cta">
+                        <a href="#" class="btn btn-primary"><i class="fas fa-file-alt"></i> Start A Claim</a>
+                        <a href="tel:03330000729" class="btn btn-secondary"><i class="fas fa-phone"></i> Call Us Now</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://picsum.photos/seed/family-happy/500/400.jpg" alt="Happy family after successful claim">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Indicators -->
+    <section class="trust-indicators">
+        <div class="container">
+            <div class="trust-content">
+                <div class="trust-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>No Win, No Fee</h3>
+                    <p>You pay nothing unless we win your case</p>
+                </div>
+                <div class="trust-item">
+                    <i class="fas fa-users"></i>
+                    <h3>50,000+ Clients Helped</h3>
+                    <p>Trusted by thousands across the UK</p>
+                </div>
+                <div class="trust-item">
+                    <i class="fas fa-trophy"></i>
+                    <h3>98% Success Rate</h3>
+                    <p>Proven track record of successful claims</p>
+                </div>
+                <div class="trust-item">
+                    <i class="fas fa-user-tie"></i>
+                    <h3>Expert Solicitors</h3>
+                    <p>Specialized legal professionals for your case</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Services</h2>
+                <p>We provide expert legal advice and representation for a wide range of compensation claims</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-user-injured"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Personal Injury Claims</h3>
+                        <p>Compensation for injuries caused by accidents that weren't your fault, including slips, trips, and falls.</p>
+                        <a href="#" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-car-crash"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Road Traffic Accidents</h3>
+                        <p>Claims for injuries sustained in car, motorcycle, bicycle, or pedestrian accidents.</p>
+                        <a href="#" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-briefcase-medical"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Medical Negligence</h3>
+                        <p>Compensation for harm caused by medical errors, misdiagnosis, or substandard treatment.</p>
+                        <a href="#" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-hard-hat"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Workplace Accidents</h3>
+                        <p>Claims for injuries sustained at work due to employer negligence or unsafe conditions.</p>
+                        <a href="#" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-wheelchair"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Industrial Disease</h3>
+                        <p>Compensation for illnesses caused by workplace exposure to harmful substances.</p>
+                        <a href="#" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Accidents in Public Places</h3>
+                        <p>Claims for injuries sustained in shops, restaurants, parks, or other public areas.</p>
+                        <a href="#" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2>How We Can Help</h2>
+                <p>Our simple 4-step process makes claiming compensation straightforward and stress-free</p>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Free Consultation</h3>
+                    <p>Contact us for a free, no-obligation consultation about your case</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Case Assessment</h3>
+                    <p>Our experts assess your case and explain your options with no jargon</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>We Handle Everything</h3>
+                    <p>Our solicitors gather evidence and build your case while you focus on recovery</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Receive Compensation</h3>
+                    <p>We fight for maximum compensation and you only pay if we win</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>What Our Clients Say</h2>
+                <p>Real stories from people we've helped get the compensation they deserve</p>
+            </div>
+            <div class="testimonials-slider">
+                <div class="testimonial-card">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="testimonial-text">
+                        I was hesitant about making a claim, but Legal Helpline made the process so simple. They explained everything clearly and I received compensation much faster than I expected.
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://picsum.photos/seed/person1/50/50.jpg" alt="Client" class="author-avatar">
+                        <div class="author-info">
+                            <h4>Sarah Johnson</h4>
+                            <p>Personal Injury Claim</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="testimonial-text">
+                        After my workplace accident, I didn't know where to turn. The team at Legal Helpline was professional, compassionate, and secured a settlement that covered all my medical expenses.
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://picsum.photos/seed/person2/50/50.jpg" alt="Client" class="author-avatar">
+                        <div class="author-info">
+                            <h4>Michael Davies</h4>
+                            <p>Workplace Accident Claim</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="testimonial-text">
+                        The no win, no fee service gave me peace of mind during a stressful time. My solicitor was excellent and kept me informed throughout the entire process.
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://picsum.photos/seed/person3/50/50.jpg" alt="Client" class="author-avatar">
+                        <div class="author-info">
+                            <h4>Emma Thompson</h4>
+                            <p>Medical Negligence Claim</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Start Your Claim?</h2>
+            <p>Our expert team is available 24/7 to provide free, no-obligation advice about your potential claim</p>
+            <div class="contact-options">
+                <div class="contact-option">
+                    <i class="fas fa-phone"></i>
+                    <a href="tel:03330000729">Call 0333 000 0729</a>
+                </div>
+                <div class="contact-option">
+                    <i class="fas fa-comments"></i>
+                    <a href="#">Live Chat</a>
+                </div>
+                <div class="contact-option">
+                    <i class="fas fa-envelope"></i>
+                    <a href="mailto:info@legalhelpline.co.uk">Email Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>About Legal Helpline</h3>
+                    <p>We're a team of experienced legal professionals dedicated to helping people get the compensation they deserve. With over 20 years of experience, we've successfully handled thousands of claims across the UK.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Our Services</h3>
+                    <ul>
+                        <li><a href="#">Personal Injury Claims</a></li>
+                        <li><a href="#">Medical Negligence</a></li>
+                        <li><a href="#">Workplace Accidents</a></li>
+                        <li><a href="#">Road Traffic Accidents</a></li>
+                        <li><a href="#">Industrial Disease</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Information</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">No Win No Fee</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-phone"></i> 0333 000 0729</p>
+                    <p><i class="fas fa-envelope"></i> info@legalhelpline.co.uk</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Legal Street, London, UK</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Legal Helpline. All rights reserved. | <a href="#" style="color: #999;">Privacy Policy</a> | <a href="#" style="color: #999;">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuToggle').addEventListener('click', function() {
+            document.getElementById('mainNav').classList.toggle('active');
+            const icon = this.querySelector('i');
+            if (icon.classList.contains('fa-bars')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const nav = document.getElementById('mainNav');
+            const toggle = document.getElementById('mobileMenuToggle');
+            
+            if (!nav.contains(event.target) && !toggle.contains(event.target) && nav.classList.contains('active')) {
+                nav.classList.remove('active');
+                const icon = toggle.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add animation on scroll
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.service-card, .step, .testimonial-card');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementBottom = element.getBoundingClientRect().bottom;
+                
+                if (elementTop < window.innerHeight && elementBottom > 0) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        }
+
+        // Initial setup for animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const elements = document.querySelectorAll('.service-card, .step, .testimonial-card');
+            elements.forEach(element => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(20px)';
+                element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            });
+            
+            animateOnScroll();
+        });
+
+        // Trigger animation on scroll
+        window.addEventListener('scroll', animateOnScroll);
+    </script>
+</body>
+</html>
